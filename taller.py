@@ -59,11 +59,6 @@ def minimizar(n, simbolos, finales, delta):
 
 
 def colapsar(n, simbolos, finales, delta, equivalentes):
-    """Construye el automata minimizado M/approx colapsando estados equivalentes.
-
-    Usa union-find (disjoint set union) para agrupar estados que estan,
-    directa o transitivamente, marcados como equivalentes.
-    """
     padre = list(range(n))
 
     def encontrar(x):
@@ -80,8 +75,6 @@ def colapsar(n, simbolos, finales, delta, equivalentes):
     for p, q in equivalentes:
         unir(p, q)
 
-    # Renombrar cada clase representante a un id consecutivo 0..k-1,
-    # en el mismo orden en que aparecen los representantes (0, 1, 2, ...).
     representante_a_id = {}
     for q in range(n):
         r = encontrar(q)
@@ -103,10 +96,6 @@ def colapsar(n, simbolos, finales, delta, equivalentes):
 
 
 def dibujar_diagrama(ax, n, simbolos, finales, delta, titulo):
-    """Dibuja el automata minimizado sobre un eje (Axes) de matplotlib,
-    usando solo circulos y flechas -- no requiere ningun programa externo
-    ni genera ningun archivo en disco.
-    """
     ax.set_aspect("equal")
     ax.axis("off")
     ax.set_title(titulo, fontsize=11)
@@ -123,19 +112,18 @@ def dibujar_diagrama(ax, n, simbolos, finales, delta, titulo):
             for i in range(n)
         }
 
-    # Flecha de "inicio" apuntando al estado 0
+
     x0, y0 = posiciones[0]
     ax.annotate("", xy=(x0 - radio_estado, y0), xytext=(x0 - radio_estado - 0.8, y0),
                 arrowprops=dict(arrowstyle="-|>", lw=1.5, color="black"))
 
-    # Estados (doble circulo para los estados finales)
     for q, (x, y) in posiciones.items():
         ax.add_patch(Circle((x, y), radio_estado, fill=False, lw=1.5, color="black"))
         if q in finales:
             ax.add_patch(Circle((x, y), radio_estado - 0.08, fill=False, lw=1.5, color="black"))
         ax.text(x, y, str(q), ha="center", va="center", fontsize=12)
 
-    # Agrupar simbolos que comparten el mismo origen/destino en una sola flecha
+
     agrupado = {}
     for q in range(n):
         for a in simbolos:
@@ -187,8 +175,6 @@ for i in range(c):
 
 print("\n".join(salidas))
 
-# Diagrama automatico de cada automaton minimizado, en una sola ventana.
-# No se guarda ningun archivo; solo se muestra en pantalla.
 try:
     import math
     import matplotlib.pyplot as plt

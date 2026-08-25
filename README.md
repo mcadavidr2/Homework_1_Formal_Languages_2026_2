@@ -1,8 +1,8 @@
 # SI2002 Formal Languages - Assignment 1
 ## DFA State Minimization (Kozen, Lecture 14)
 
-**Student's full name:** Mateo Cadavid [COMPLETAR APELLIDO(S) COMPLETO(S)]
-**Student's class number:** [COMPLETAR NÚMERO DE CLASE]
+**Student's full name:** Mateo Cadavid Ramirez
+**Student's class number:** Lenguajes Formales y Compiladores
 
 ## Environment
 
