@@ -7,7 +7,7 @@
 ## Environment
 
 - **Operating System:** Windows (tested on Windows 10/11, PowerShell)
-- **Programming language:** Python 3 [COMPLETAR VERSIÓN EXACTA, ej. Python 3.12.1 — se obtiene con `python3 --version`]
+- **Programming language:** Python 3.11.9
 - **Tools / libraries:** Standard Python interpreter (`python3`), plus the `matplotlib` package, used only to automatically draw the minimized automaton as a diagram when the program runs (see "About the diagrams" below). Install it once with:
 
 ```bash
