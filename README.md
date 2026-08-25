@@ -1,18 +1,24 @@
 # SI2002 Formal Languages - Assignment 1
 ## DFA State Minimization (Kozen, Lecture 14)
 
-**Student's full name:** Mateo Cadavid Ramirez
-**Student's class number:** Lenguajes Formales y Compiladores - 4287
+**Student's full name:** Mateo Cadavid [COMPLETAR APELLIDO(S) COMPLETO(S)]
+**Student's class number:** [COMPLETAR NÚMERO DE CLASE]
 
 ## Environment
 
 - **Operating System:** Windows (tested on Windows 10/11, PowerShell)
-- **Programming language:** Python 3
-- **Tools:** Standard Python interpreter (`python3`), no external libraries required (only the built-in `sys` module).
+- **Programming language:** Python 3 [COMPLETAR VERSIÓN EXACTA, ej. Python 3.12.1 — se obtiene con `python3 --version`]
+- **Tools / libraries:** Standard Python interpreter (`python3`), plus the `matplotlib` package, used only to automatically draw the minimized automaton as a diagram when the program runs (see "About the diagrams" below). Install it once with:
+
+```bash
+pip install matplotlib
+```
+
+No other external tools or libraries are required.
 
 ## How to run
 
-The program reads all input from standard input (stdin) and writes the results to standard output (stdout), following the format described in the assignment.
+The program reads all input from standard input (stdin) and writes the results to standard output (stdout), following the format described in the assignment. Every time it runs, it also automatically pops up a window with a diagram of the minimized automaton for each case (see below) — no extra steps or flags needed.
 
 **On Windows (PowerShell):**
 
@@ -28,7 +34,7 @@ python3 taller.py < test1.txt
 
 Where `test1.txt` is a text file containing the input cases in the format specified by the assignment (number of cases, then for each case: number of states, alphabet, final states, and the transition table).
 
-The output is printed to the terminal, one line per test case, with the pairs of equivalent states in lexicographical order, e.g.:
+The required output is printed to the terminal, one line per test case, with the pairs of equivalent states in lexicographical order, e.g.:
 
 ```
 (1, 2) (3, 4)
@@ -68,6 +74,17 @@ That is, no string can be found that leads to an accepting state from one of the
 - Pairs marked in step 2 are certainly not equivalent, since taking `x = ε` in the definition of `≈` already distinguishes them.
 - The algorithm terminates because there are only `C(n,2)` possible pairs to mark, and every pass that does not terminate the loop must mark at least one new pair.
 - The pairs left unmarked when the loop terminates are exactly the equivalent ones (Kozen, Lecture 14, Theorem — correctness of the marking algorithm).
+
+## Optional feature: printing automata as diagrams
+
+As an additional feature (Section 5 of the assignment, optional), the program **automatically draws a diagram** of the **minimized** automaton for every test case, each time it runs — right after printing the required output, a window pops up showing all the diagrams side by side.
+
+How it works:
+
+1. After computing the equivalent pairs for a case, the states are **collapsed** using a union-find (disjoint set union) structure, so that equivalence is applied transitively, producing the transition table of the minimized automaton `M/≈`.
+2. Each minimized automaton is drawn with `matplotlib` (circles for states, double circles for accepting states, an arrow for the initial state, and curved arrows with labels for transitions), directly in a pop-up window — nothing is saved to disk, and there is nothing to paste anywhere.
+
+This never interferes with the required output: the diagram window only opens **after** the required lines have already been printed to stdout, so the automatic grader — which only reads stdout — is unaffected either way. If `matplotlib` is not installed, the program prints a short warning to stderr and simply skips the diagram, without changing the required output.
 
 ## Files included
 
